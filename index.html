@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D-Друк в медицині | Інновації, які рятують життя</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Базові стилі та змінні */
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff416c;
+            --success: #00b09b;
+            --dark: #0f1419;
+            --darker: #0a0e12;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--accent), #ff4b2b);
+            --shadow: 0 10px 30px rgba(106, 17, 203, 0.3);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --glow: 0 0 20px rgba(106, 17, 203, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #0a0e12 0%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        /* Анімований фон з частинками */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(106, 17, 203, 0.1);
+            border-radius: 50%;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        .particle:nth-child(1) { width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 150px; height: 150px; top: 60%; right: 15%; animation-delay: 5s; background: rgba(37, 117, 252, 0.1); }
+        .particle:nth-child(3) { width: 80px; height: 80px; bottom: 30%; left: 20%; animation-delay: 10s; background: rgba(255, 65, 108, 0.1); }
+        .particle:nth-child(4) { width: 120px; height: 120px; top: 40%; right: 25%; animation-delay: 15s; background: rgba(0, 176, 155, 0.1); }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-50px) rotate(120deg); }
+            66% { transform: translateY(50px) rotate(240deg); }
+        }
+
+        /* Навігація */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 2px solid transparent;
+            background: linear-gradient(rgba(15, 20, 25, 0.95), rgba(15, 20, 25, 0.95)) padding-box,
+                      linear-gradient(90deg, var(--primary), var(--secondary)) border-box;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: logoGlow 3s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { text-shadow: 0 0 10px rgba(106, 17, 203, 0.3); }
+            to { text-shadow: 0 0 20px rgba(106, 17, 203, 0.6), 0 0 30px rgba(37, 117, 252, 0.4); }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            left: 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            color: var(--primary);
+        }
+
+        /* Герой секція */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(106, 17, 203, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(37, 117, 252, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(255, 65, 108, 0.15) 0%, transparent 50%);
+            animation: rotateBg 20s infinite linear;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(106, 17, 203, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(37, 117, 252, 0.5), 0 0 40px rgba(106, 17, 203, 0.3); }
+            100% { text-shadow: 0 0 20px rgba(255, 65, 108, 0.5); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Технології */
+        .tech-section {
+            padding: 8rem 2rem;
+            position: relative;
+            background: rgba(10, 14, 18, 0.8);
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            color: white;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .tech-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--glow);
+            border-color: var(--primary);
+        }
+
+        .tech-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tech-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .tech-card:hover .tech-image img {
+            transform: scale(1.1);
+        }
+
+        .tech-content {
+            padding: 2.5rem;
+        }
+
+        .tech-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .tech-content p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tech-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(106, 17, 203, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .tech-feature i {
+            color: var(--primary);
+        }
+
+        /* Галерея */
+        .gallery-section {
+            padding: 8rem 2rem;
+            background: rgba(15, 20, 25, 0.9);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--glow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        /* Відео */
+        .video-section {
+            padding: 8rem 2rem;
+            background: rgba(10, 14, 18, 0.8);
+        }
+
+        .video-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .video-card:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+        .video-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow);
+            border-color: var(--primary);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(106, 17, 203, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid white;
+        }
+
+        .video-play:hover {
+            background: var(--primary);
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
+        }
+
+        .video-info {
+            padding: 2rem;
+        }
+
+        .video-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .video-info p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .video-duration {
+            display: inline-block;
+            background: rgba(0, 176, 155, 0.2);
+            color: var(--success);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Джерела */
+        .sources-section {
+            padding: 8rem 2rem;
+            background: rgba(15, 20, 25, 0.95);
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+        }
+
+        .source-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .source-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .source-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .source-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .source-card h4 i {
+            color: var(--primary);
+        }
+
+        .source-links {
+            margin-top: 1.5rem;
+        }
+
+        .source-link {
+            display: block;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            background: rgba(37, 117, 252, 0.1);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            word-break: break-all;
+            border: 1px solid transparent;
+        }
+
+        .source-link:hover {
+            background: rgba(37, 117, 252, 0.2);
+            border-color: var(--secondary);
+            transform: translateX(10px);
+            color: white;
+        }
+
+        .source-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Про автора */
+        .author-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #0a0e12 0%, #1a1f2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(106, 17, 203, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(37, 117, 252, 0.1) 0%, transparent 50%);
+        }
+
+        .author-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .author-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .author-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .author-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .author-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+        }
+
+        .author-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .author-info {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .author-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-info h3 i {
+            color: var(--primary);
+        }
+
+        .author-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .author-info li {
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-info li:last-child {
+            border-bottom: none;
+        }
+
+        .author-info li i {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        .author-contact {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+
+        .contact-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Контакти */
+        .contact-section {
+            padding: 8rem 2rem;
+            background: rgba(10, 14, 18, 0.9);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+
+        /* Футер */
+        .main-footer {
+            background: #0a0e12;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            background: rgba(106, 17, 203, 0.1);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--glow);
+        }
+
+        /* Адаптивність */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-menu {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 20, 25, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                backdrop-filter: blur(20px);
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .tech-grid,
+            .gallery-grid,
+            .video-grid,
+            .sources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .author-container {
+                padding: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .author-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">3DMedTech</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Головна</a></li>
+                <li><a href="#tech" class="nav-link">Технології</a></li>
+                <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                <li><a href="#video" class="nav-link">Відео</a></li>
+                <li><a href="#sources" class="nav-link">Джерела</a></li>
+                <li><a href="#author" class="nav-link">Про автора</a></li>
+                <li><a href="#contact" class="nav-link">Контакти</a></li>
+            </ul>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">3D-Друк в Медицині</h1>
+            <p class="hero-subtitle">Інновації, які перетворюють медицину. Точність, що рятує життя. Майбутнє, яке вже настало.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Точність операцій</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Економія коштів</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">Скорочення часу</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Врятованих життів</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tech-section" id="tech">
+        <h2 class="section-title">Технології 3D-Друку</h2>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-image">
+                    <img src="heart.jpg" alt="3D модель серця для хірургії">
+                </div>
+                <div class="tech-content">
+                    <h3>Хірургічне планування</h3>
+                    <p>Точні 3D-моделі органів створюються на основі КТ та МРТ для репетиції складних операцій. Це дозволяє знизити ризик помилок на 45% та підвищити успішність операцій до 95%.</p>
+                    
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Точність 95%</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-clock"></i>
+                            <span>Зменшення часу операції</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Кардіохірургія</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-image">
+                    <img src="hand_prosthesis.jpg" alt="Сучасний біонічний протез руки">
+                </div>
+                <div class="tech-content">
+                    <h3>Біонічні протези</h3>
+                    <p>Індивідуальні протези з нейронним управлінням та тактильним зворотним зв'язком. Відтворення природних рухів та функцій з точністю до 98%.</p>
+                    
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <i class="fas fa-hand-paper"></i>
+                            <span>Тактильний відгук</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-bolt"></i>
+                            <span>Нейрокерування</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Економія 80%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-image">
+                    <img src="instruments.jpg" alt="Хірургічні інструменти 3D друк">
+                </div>
+                <div class="tech-content">
+                    <h3>Стоматологія та імпланти</h3>
+                    <p>Точні коронки, мости та імпланти, надруковані за 2-3 години. Ідеальна відповідність та біосумісність матеріалів.</p>
+                    
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <i class="fas fa-teeth"></i>
+                            <span>Індивідуальні імпланти</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-clock"></i>
+                            <span>Виготовлення за 3 години</span>
+                        </div>
+                        <div class="tech-feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Біосумісні матеріали</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Галерея 3D-Медицини</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openImage('heart.jpg')">
+                <img src="heart.jpg" alt="3D модель серця">
+                <div class="gallery-overlay">
+                    <h4>3D-модель серця</h4>
+                    <p>Для планування кардіохірургічних операцій</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openImage('hand_prosthesis.jpg')">
+                <img src="hand_prosthesis.jpg" alt="Біонічний протез руки">
+                <div class="gallery-overlay">
+                    <h4>Біонічний протез руки</h4>
+                    <p>Сучасний протез з нейронним управлінням</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openImage('instruments.jpg')">
+                <img src="instruments.jpg" alt="Хірургічні інструменти">
+                <div class="gallery-overlay">
+                    <h4>Хірургічні інструменти</h4>
+                    <p>3D-друк спеціалізованих інструментів</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openImage('leg_prosthesis.jpg')">
+                <img src="leg_prosthesis.jpg" alt="Протез ноги">
+                <div class="gallery-overlay">
+                    <h4>Протез нижньої кінцівки</h4>
+                    <p>Індивідуальний протез для активного життя</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openImage('skull.jpg')">
+                <img src="skull.jpg" alt="3D модель черепа">
+                <div class="gallery-overlay">
+                    <h4>3D-модель черепа</h4>
+                    <p>Для реконструктивної хірургії</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openImage('printer.jpg')">
+                <img src="printer.jpg" alt="Медичний 3D принтер">
+                <div class="gallery-overlay">
+                    <h4>Медичний 3D-принтер</h4>
+                    <p>Спеціалізоване обладнання для медичного друку</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="video-section" id="video">
+        <h2 class="section-title">Відеоматеріали</h2>
+        
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/WvR0JfQOeSE/maxresdefault.jpg" alt="3D друк в медицині">
+                    <div class="video-play" onclick="openVideo('WvR0JfQOeSE')">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h4>3D-друк: революція в медицині</h4>
+                    <p>Повний огляд технологій 3D-друку в сучасній медицині - від протезів до хірургічних планувань</p>
+                    <div class="video-duration">8:45</div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/m8G0SgwxQlg/maxresdefault.jpg" alt="Біонічний протез">
+                    <div class="video-play" onclick="openVideo('m8G0SgwxQlg')">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h4>Біонічний протез нового покоління</h4>
+                    <p>Як створюють протези, які відчувають дотик та управляються думкою</p>
+                    <div class="video-duration">12:30</div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/S6qLz3oJYLY/maxresdefault.jpg" alt="Хірургічне планування">
+                    <div class="video-play" onclick="openVideo('S6qLz3oJYLY')">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h4>Хірургічне планування з 3D-моделями</h4>
+                    <p>Як 3D-моделі допомагають хірургам планувати складні операції</p>
+                    <div class="video-duration">15:20</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="sources-section" id="sources">
+        <h2 class="section-title">Наукові Джерела</h2>
+        
+        <div class="sources-grid">
+            <div class="source-card">
+                <h4><i class="fas fa-book-medical"></i> Наукові дослідження</h4>
+                <p class="source-description">Академічні статті та наукові публікації про технології 3D-друку в медицині</p>
+                <div class="source-links">
+                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4189697/" class="source-link" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4189697/</a>
+                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5895067/" class="source-link" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5895067/</a>
+                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6259360/" class="source-link" target="_blank">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6259360/</a>
+                </div>
+            </div>
+            
+            <div class="source-card">
+                <h4><i class="fas fa-newspaper"></i> Медичні новини</h4>
+                <p class="source-description">Актуальні новини та огляди про інновації в 3D-медицині</p>
+                <div class="source-links">
+                    <a href="https://www.bbc.com/news/health-47668888" class="source-link" target="_blank">https://www.bbc.com/news/health-47668888</a>
+                    <a href="https://www.theguardian.com/society/2019/jan/08/3d-printing-organ-transplants" class="source-link" target="_blank">https://www.theguardian.com/society/2019/jan/08/3d-printing-organ-transplants</a>
+                    <a href="https://www.newscientist.com/article-topic/3d-printing/" class="source-link" target="_blank">https://www.newscientist.com/article-topic/3d-printing/</a>
+                </div>
+            </div>
+            
+            <div class="source-card">
+                <h4><i class="fas fa-graduation-cap"></i> Освітні ресурси</h4>
+                <p class="source-description">Навчальні матеріали та гайди з медичного 3D-друку</p>
+                <div class="source-links">
+                    <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/3d-printing-in-healthcare" class="source-link" target="_blank">https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/3d-printing-in-healthcare</a>
+                    <a href="https://www.mayoclinic.org/medical-professionals/3d-printing-in-medicine" class="source-link" target="_blank">https://www.mayoclinic.org/medical-professionals/3d-printing-in-medicine</a>
+                    <a href="https://www.nibib.nih.gov/science-education/science-topics/3d-printing" class="source-link" target="_blank">https://www.nibib.nih.gov/science-education/science-topics/3d-printing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="author-section" id="author">
+        <div class="author-container">
+            <div class="author-header">
+                <h2 class="author-title">Про автора</h2>
+                <p class="author-subtitle">Буфан Тетяна - студентка Вінницького національного технічного університету</p>
+            </div>
+            
+            <div class="author-content">
+                <div class="author-info">
+                    <h3><i class="fas fa-user-graduate"></i> Освіта</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 1 курс, спеціальність "Комп'ютерні науки"</li>
+                        <li><i class="fas fa-check"></i> Вінницький національний технічний університет</li>
+                        <li><i class="fas fa-check"></i> Факультет інформаційних технологій та автоматики (ФІІТА)</li>
+                        <li><i class="fas fa-check"></i> Предмет: "Вступ до фаху"</li>
+                    </ul>
+                </div>
+                
+                <div class="author-info">
+                    <h3><i class="fas fa-laptop-code"></i> Навички</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> HTML5, CSS3, JavaScript</li>
+                        <li><i class="fas fa-check"></i> Сучасний веб-дизайн</li>
+                        <li><i class="fas fa-check"></i> Анімації та інтерактивність</li>
+                        <li><i class="fas fa-check"></i> Адаптивна верстка</li>
+                        <li><i class="fas fa-check"></i> Робота з графікою та медіа</li>
+                        <li><i class="fas fa-check"></i> Основи 3D-моделювання</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="author-info" style="margin-top: 2rem; grid-column: 1 / -1;">
+                <h3><i class="fas fa-project-diagram"></i> Про проект</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.8; font-size: 1.1rem;">
+                    Цей веб-сайт створено як навчальний проект для демонстрації можливостей сучасних веб-технологій та популяризації інноваційних медичних технологій. 
+                    Проект виконано в рамках предмету "Вступ до фаху" на факультеті інформаційних технологій та автоматики Вінницького національного технічного університету.
+                    Мета цього рекламного сайту - показати, як комп'ютерні науки можуть допомагати в медицині через інноваційні технології, такі як 3D-друк.
+                </p>
+            </div>
+            
+            <div class="author-contact">
+                <button class="contact-btn" onclick="window.open('mailto:tetyana.bufan@vntu.edu.ua')">
+                    <i class="fas fa-envelope"></i> Написати мені
+                </button>
+                <button class="contact-btn secondary" onclick="window.open('https://vntu.edu.ua', '_blank')">
+                    <i class="fas fa-university"></i> Сайт ВНТУ
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Контакти</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email автора</h3>
+                        <p>tetyana.bufan@vntu.edu.ua</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h3>Навчальний заклад</h3>
+                        <p>Вінницький національний технічний університет</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <h3>Дата створення</h3>
+                        <p>13 грудня 2024</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-book"></i>
+                    <div>
+                        <h3>Предмет</h3>
+                        <p>Вступ до фаху</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; margin-bottom: 2rem; color: white;">Зв'яжіться з нами</h3>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше ім'я" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" placeholder="Ваш email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea placeholder="Ваше повідомлення..." rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Надіслати повідомлення
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="logo" style="font-size: 2.5rem; margin-bottom: 2rem;">3DMedTech</div>
+            
+            <div class="footer-links">
+                <a href="#home">Головна</a>
+                <a href="#tech">Технології</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#video">Відео</a>
+                <a href="#sources">Джерела</a>
+                <a href="#author">Про автора</a>
+                <a href="#contact">Контакти</a>
+            </div>
+            
+            <div style="color: rgba(255, 255, 255, 0.5); margin-top: 3rem; font-size: 0.9rem;">
+                <p>© 2024 Буфан Тетяна. Навчальний проект з предмету "Вступ до фаху".</p>
+                <p style="margin-top: 0.5rem;">Вінницький національний технічний університет. Факультет ФІІТА. Спеціальність "Комп'ютерні науки", 1 курс.</p>
+                <p style="margin-top: 0.5rem;">Дата створення: 13 грудня 2024</p>
+            </div>
+        </div>
+        
+        <div class="scroll-top" id="scrollTop">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </footer>
+
+    <script>
+        // Ініціалізація
+        document.addEventListener('DOMContentLoaded', function() {
+            // Мобільне меню
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuToggle.innerHTML = navMenu.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Плавна навігація
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Оновлення активного посилання
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+            
+            // Кнопка скролу вгору
+            const scrollTop = document.getElementById('scrollTop');
+            scrollTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Показати/приховати кнопку скролу
+            window.addEventListener('scroll', () => {
+                scrollTop.classList.toggle('show', window.pageYOffset > 500);
+                
+                // Зміна активного посилання при скролі
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Анімація елементів при скролі
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Спостереження за всіма анімованими елементами
+            document.querySelectorAll('.tech-card, .gallery-item, .video-card, .source-card, .author-container').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Анімація статистики
+            const statItems = document.querySelectorAll('.stat-item');
+            statItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Відправка форми
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = contactForm.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Відправка...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Дякуємо за ваше повідомлення! Я зв\'яжусь з вами найближчим часом.');
+                    contactForm.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+            
+            // Ефект паралаксу для частинок
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const particles = document.querySelectorAll('.particle');
+                
+                particles.forEach((particle, index) => {
+                    const speed = 0.3 + (index * 0.1);
+                    const yPos = -(scrolled * speed);
+                    particle.style.transform = `translateY(${yPos}px) rotate(${scrolled * 0.05}deg)`;
+                });
+            });
+            
+            // Перевірка посилань
+            console.log('Перевірка посилань оновлена з локальними фото.');
+        });
+        
+        // Функція для відкриття відео
+        function openVideo(videoId) {
+            const youtubeUrl = `https://www.youtube.com/watch?v=${videoId}`;
+            window.open(youtubeUrl, '_blank', 'noopener,noreferrer');
+        }
+        
+        // Функція для відкриття фото
+        function openImage(src) {
+            window.open(src, '_blank');
+        }
+    </script>
+</body>
+</html>
